@@ -89,18 +89,6 @@ button:hover:not(:disabled){filter:brightness(.96)}
 .footer{text-align:center;padding:0 16px 25px;font-size:12px;color:#69627a}
 @media(max-width:900px){main{grid-template-columns:1fr}.board{grid-template-rows:repeat(5,minmax(78px,auto));gap:5px;padding:8px}.tile{min-height:70px}}
 @media(max-width:520px){main{padding:8px}.panel{padding:12px}.board{gap:3px;padding:5px;grid-template-rows:repeat(5,minmax(53px,auto));border-width:3px}.tile{min-height:50px;border-width:2px;border-radius:10px;padding:3px 1px;font-size:8px}.tile .num{font-size:7px}.tile .emoji{font-size:16px}.tile .tokens{font-size:11px}.board-center{border-width:2px;border-radius:18px;padding:3px}.center-title{font-size:11px}.center-sub,.map-note{font-size:8px}.map{max-height:150px}.island-label{font-size:12px;stroke-width:2.5px}.legend{grid-template-columns:1fr}.people{font-size:18px}}
-
-.recap-section{margin:24px 18px 30px;max-width:1414px;margin-left:auto;margin-right:auto}
-.recap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
-.recap-team{background:#fbfaff;border:2px solid #e5daf5;border-radius:16px;padding:14px;min-width:0}
-.recap-team h3{margin:0 0 10px;font-size:16px}
-.recap-team label{display:block;font-size:12px;font-weight:bold;margin:9px 0 5px}
-.recap-team textarea{width:100%;min-height:62px;border:1px solid #d8cee7;border-radius:10px;padding:9px;font:inherit;font-size:13px;resize:vertical}
-.recap-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.recap-status{font-size:12px;color:#28734b;margin-top:7px}
-@media(max-width:650px){.recap-section{margin:16px 8px 24px}.recap-grid{grid-template-columns:1fr}}
-
-@media print{body{background:white}header,.panel:not(.recap-section),.footer{display:none!important}.recap-section{margin:0!important;max-width:none!important;box-shadow:none!important;border:0!important}.recap-team{break-inside:avoid}.recap-actions{display:none!important}.recap-team textarea{min-height:55px}}
 </style>
 </head>
 <body>
@@ -156,20 +144,8 @@ button:hover:not(:disabled){filter:brightness(.96)}
 </aside>
 </main>
 
-<section class="panel recap-section" id="actionRecap">
-  <div class="boardtop"><h2>📝 Rekap Rencana Aksi Setiap Kelompok</h2><span class="phase-pill">Hasil akhir permainan</span></div>
-  <p class="small">Setelah permainan, setiap kelompok mengisi refleksi dan menyusun rencana aksi berdasarkan kartu-kartu yang telah didiskusikan selama bermain. Rencana aksi setiap kelompok boleh berbeda.</p>
-  <div class="notice">Panduan: selama permainan, kelompok cukup berdiskusi dan menjawab kartu secara lisan. Tidak perlu mencatat jawaban setiap kartu. Setelah permainan, diskusikan kembali pengalaman bermain untuk mengisi refleksi dan rencana aksi kelompok.</div>
-  <div class="recap-grid" id="recapGrid"></div>
-  <div class="recap-actions">
-    <button class="primary" id="saveRecapBtn">💾 Simpan Rekap</button>
-    <button class="secondary" id="printRecapBtn">🖨️ Cetak Rekap</button>
-    <button class="secondary" id="clearRecapBtn">Hapus Isian Rekap</button>
-  </div>
-  <p class="recap-status" id="recapStatus" aria-live="polite">Isian refleksi dan rencana aksi tersimpan di halaman ini. Klik Simpan Rekap agar tersimpan di browser ini.</p>
-</section>
-
 <div class="footer">Jelajah Nusantara • Game interaktif Pendidikan Pancasila kelas IV SD</div>
+
 <script>
 const types = {
 knowledge:{label:"Kartu Pengetahuan",points:10,cls:"knowledge",emoji:"💡",cards:[
@@ -315,7 +291,8 @@ return `<svg class="map" viewBox="0 0 600 250" role="img" aria-label="Ilustrasi 
 </g>
 <g fill="#fff2a8"><circle cx="62" cy="63" r="3"/><circle cx="200" cy="122" r="3"/><circle cx="187" cy="175" r="3"/><circle cx="331" cy="105" r="3"/><circle cx="454" cy="121" r="3"/><circle cx="485" cy="120" r="3"/></g></svg>`;
 }
-  function renderBoard(){
+
+function renderBoard(){
 const board=document.getElementById("board");
 board.innerHTML=`<div class="board-center"><div class="center-content"><div class="center-title">🌏 JELAJAH NUSANTARA</div><div class="center-sub">Misi Keberagaman Nusantara</div>${mapMarkup()}<div class="map-note">Berbeda suku dan budaya, tetap satu Indonesia! 🇮🇩</div></div></div>`;
 pathTypes.forEach((type,i)=>{
@@ -503,7 +480,8 @@ document.getElementById("phaseLabel").textContent=success?"Tahap: tantangan berh
 playTone(success?880:330,.18);
 finishTurn();
 }
-  function nextTurn(){
+
+function nextTurn(){
 if("speechSynthesis" in window)window.speechSynthesis.cancel();
 current=(current+1)%teams.length;waiting=false;
 document.getElementById("nextBtn").disabled=true;
@@ -563,63 +541,6 @@ box.appendChild(row);
 });
 }
 
-function buildActionRecap(){
-  const grid=document.getElementById("recapGrid");
-  grid.innerHTML="";
-  teams.forEach((team,i)=>{
-    const card=document.createElement("div");
-    card.className="recap-team";
-    card.innerHTML=`<h3><span style="color:${teamColors[i]}">●</span> ${escapeHtml(team.name)}</h3>
-      <label for="recapProblem${i}">1. Permasalahan yang ingin diperhatikan kelompok</label>
-      <textarea id="recapProblem${i}" placeholder="Masalah apa yang kalian temukan dari kartu-kartu yang didiskusikan?"></textarea>
-      <label for="recapFeeling${i}">2. Perasaan orang yang mengalami masalah</label>
-      <textarea id="recapFeeling${i}" placeholder="Bagaimana kira-kira perasaan orang tersebut? Mengapa?"></textarea>
-      <label for="recapSolution${i}">3. Solusi yang disepakati kelompok</label>
-      <textarea id="recapSolution${i}" placeholder="Apa yang dapat dilakukan untuk membantu atau menyelesaikan masalah?"></textarea>
-      <label for="recapAction${i}">4. Rencana aksi kelompok (apa, siapa, dan kapan)</label>
-      <textarea id="recapAction${i}" placeholder="Tuliskan tindakan yang akan dilakukan, siapa yang terlibat, dan kapan dilakukan."></textarea>
-      <label for="recapGoal${i}">5. Tujuan yang ingin dicapai</label>
-      <textarea id="recapGoal${i}" placeholder="Perubahan baik apa yang ingin diwujudkan?"></textarea>`;
-    grid.appendChild(card);
-  });
-}
-
-function saveActionRecap(){
-  const data=teams.map((team,i)=>({
-    name:team.name,
-    problem:document.getElementById(`recapProblem${i}`).value.trim(),
-    feeling:document.getElementById(`recapFeeling${i}`).value.trim(),
-    solution:document.getElementById(`recapSolution${i}`).value.trim(),
-    action:document.getElementById(`recapAction${i}`).value.trim(),
-    goal:document.getElementById(`recapGoal${i}`).value.trim()
-  }));
-  try{localStorage.setItem("jelajahNusantaraActionRecap",JSON.stringify(data));
-    document.getElementById("recapStatus").textContent="Rekap berhasil disimpan di browser ini.";
-  }catch(e){document.getElementById("recapStatus").textContent="Rekap belum dapat disimpan otomatis. Silakan cetak atau salin hasil isian.";}
-}
-function loadActionRecap(){
-  try{
-    const saved=JSON.parse(localStorage.getItem("jelajahNusantaraActionRecap")||"[]");
-    saved.forEach((item,i)=>{
-      if(i>=teams.length)return;
-      ["problem","feeling","solution","action","goal"].forEach(key=>{
-        const el=document.getElementById(`recap${key[0].toUpperCase()+key.slice(1)}${i}`);
-        if(el)el.value=item[key]||"";
-      });
-    });
-  }catch(e){}
-}
-function clearActionRecap(){
-  if(!confirm("Hapus semua isian rekap rencana aksi?"))return;
-  teams.forEach((team,i)=>{
-    ["problem","feeling","solution","action","goal"].forEach(key=>{
-      const el=document.getElementById(`recap${key[0].toUpperCase()+key.slice(1)}${i}`);if(el)el.value="";
-    });
-  });
-  try{localStorage.removeItem("jelajahNusantaraActionRecap");}catch(e){}
-  document.getElementById("recapStatus").textContent="Semua isian rekap telah dikosongkan.";
-}
-
 document.getElementById("rollBtn").addEventListener("click",roll);
 document.getElementById("soundBtn").addEventListener("click",()=>{
 soundEnabled=!soundEnabled;
@@ -651,13 +572,9 @@ const val=document.getElementById("teamName"+i).value.trim();
 t.name=val||"Kelompok "+(i+1);
 });
 renderScores();
-teams.forEach((t,i)=>{const h=document.querySelectorAll(".recap-team h3")[i];if(h)h.innerHTML=`<span style="color:${teamColors[i]}">●</span> ${escapeHtml(t.name)}`;});
 document.getElementById("rollStatus").textContent="Nama kelompok tersimpan";
 });
-buildNameInputs();buildActionRecap();loadActionRecap();renderBoard();renderScores();setTimerFromInput();
-document.getElementById("saveRecapBtn").addEventListener("click",saveActionRecap);
-document.getElementById("printRecapBtn").addEventListener("click",()=>window.print());
-document.getElementById("clearRecapBtn").addEventListener("click",clearActionRecap);
+buildNameInputs();renderBoard();renderScores();setTimerFromInput();
 </script>
 </body>
 </html>
