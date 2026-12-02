@@ -187,14 +187,21 @@ main{
 <section class="panel board-panel">
 <div class="boardtop"><h2>🗺️ Papan Petualangan Nusantara</h2><div class="turn" id="turnLabel">Giliran: Kelompok 1</div></div>
 <p class="small">Lempar dadu secara bergiliran, ikuti petak berwarna, dan selesaikan tantangan untuk mengumpulkan poin.</p>
-<div class="flow-progress" aria-live="polite">
-<div class="flow-progress-head"><span id="progressLabel">Progres Kelompok 1</span><span id="progressCount">Petak 1 dari 20</span></div>
-<div class="progress-track" role="progressbar" aria-label="Progres perjalanan kelompok" aria-valuemin="1" aria-valuemax="20" aria-valuenow="1" id="progressTrack"><div class="progress-fill" id="progressFill"></div></div>
-<span class="phase-pill" id="phaseLabel">Tahap: siap memulai</span>
+<div class="dicebox"><div class="die" id="die">⚀</div><div><div class="timer" id="rollStatus">Siap bermain!</div><div class="small" id="rollHelp">Tekan tombol lempar dadu.</div></div></div>
+<div class="controls">
+<button class="primary" id="rollBtn">🎲 Lempar Dadu</button>
+<button class="secondary" id="soundBtn" aria-pressed="false">🔇 Suara: mati</button>
+<button class="secondary" id="nextBtn" disabled>Lanjut ke Kelompok Berikutnya →</button>
+<button class="warn" id="resetBtn">Mulai Ulang</button>
 </div>
 <div class="board-wrap">
 <div class="people one">🧒🏻</div><div class="people two">👧🏽</div><div class="people three">🧑🏾</div><div class="people four">👧🏻</div>
 <div class="board" id="board"></div>
+</div>
+<div class="flow-progress" aria-live="polite">
+<div class="flow-progress-head"><span id="progressLabel">Progres Kelompok 1</span><span id="progressCount">Petak 1 dari 20</span></div>
+<div class="progress-track" role="progressbar" aria-label="Progres perjalanan kelompok" aria-valuemin="1" aria-valuemax="20" aria-valuenow="1" id="progressTrack"><div class="progress-fill" id="progressFill"></div></div>
+<span class="phase-pill" id="phaseLabel">Tahap: siap memulai</span>
 </div>
 </section>
 <section class="panel lower-tools"><div class="lower-grid"><div class="lower-game-controls"><div class="legend-box"><h3>🎨 Keterangan Warna Petak</h3><div class="legend">
@@ -206,13 +213,6 @@ main{
 <div class="legend-item"><span class="swatch start"></span>🚩 Petak Mulai</div>
 <div class="legend-item"><span class="swatch finish"></span>🏁 Garis Akhir</div>
 </div></div>
-<div class="dicebox"><div class="die" id="die">⚀</div><div><div class="timer" id="rollStatus">Siap bermain!</div><div class="small" id="rollHelp">Tekan tombol lempar dadu.</div></div></div>
-<div class="controls">
-<button class="primary" id="rollBtn">🎲 Lempar Dadu</button>
-<button class="secondary" id="soundBtn" aria-pressed="false">🔇 Suara: mati</button>
-<button class="secondary" id="nextBtn" disabled>Lanjut ke Kelompok Berikutnya →</button>
-<button class="warn" id="resetBtn">Mulai Ulang</button>
-</div>
 <div class="scoreboard-bottom"><h2>🏆 Papan Skor</h2><div class="scorelist" id="scores"></div></div>
 <div class="notice">💡 Guru menilai jawaban dan diskusi kelompok. Untuk Kartu Situasi dan Kartu Aksi, utamakan alasan, perasaan, sikap, serta rencana tindakan siswa. Klik “Berhasil” jika kelompok menunjukkan pemahaman yang sesuai.</div>
 </div><div class="lower-extra-controls">
