@@ -370,9 +370,24 @@ main{
  .identity-screen .start-hotspot{left:50%;top:76%;width:16%;height:11%}
 }
 
+
+/* Kunci halaman permainan selama halaman pembuka/identitas tampil */
+html:has(body.intro-active), body.intro-active{
+  height:100%; min-height:100%; overflow:hidden!important;
+}
+body.intro-active{height:100vh!important;height:100dvh!important;}
+body.intro-active > :not(#welcomeScreen):not(#identityScreen):not(script){
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+body.intro-active #welcomeScreen,
+body.intro-active #identityScreen{
+  visibility:visible!important;
+  pointer-events:auto!important;
+}
 </style>
 </head>
-<body>
+<body class="intro-active">
 
 
 <div class="welcome-screen redesigned-screen" id="welcomeScreen" role="dialog" aria-modal="true" aria-label="Halaman pembuka Jelajah Nusantara">
@@ -816,7 +831,7 @@ document.getElementById("rollStatus").textContent="Nama kelompok tersimpan";
 
 const welcomeScreen=document.getElementById("welcomeScreen");
 const identityScreen=document.getElementById("identityScreen");
-function enterGame(){welcomeScreen.style.display="none";identityScreen.style.display="none";}
+function enterGame(){welcomeScreen.style.display="none";identityScreen.style.display="none";document.body.classList.remove("intro-active");}
 document.getElementById("nextIdentityBtn").addEventListener("click",()=>{welcomeScreen.style.display="none";identityScreen.style.display="flex";});
 document.getElementById("backWelcomeBtn").addEventListener("click",()=>{identityScreen.style.display="none";welcomeScreen.style.display="flex";});
 document.getElementById("identityStartBtn").addEventListener("click",enterGame);
