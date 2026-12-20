@@ -385,6 +385,31 @@ body.intro-active #identityScreen{
   visibility:visible!important;
   pointer-events:auto!important;
 }
+
+/* Perbaikan area klik tombol pada halaman identitas */
+#identityScreen{position:fixed!important;isolation:isolate!important;}
+#identityScreen .identity-bg{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  z-index:0!important;pointer-events:none!important;
+}
+#identityScreen .image-hotspot{
+  position:absolute!important;z-index:20!important;display:block!important;
+  opacity:0!important;pointer-events:auto!important;touch-action:manipulation!important;
+  cursor:pointer!important;
+}
+#identityScreen .back-hotspot{left:35.2%!important;top:77%!important;width:12.5%!important;height:8.5%!important;}
+#identityScreen .start-hotspot{left:50.7%!important;top:77%!important;width:12.5%!important;height:8.5%!important;}
+@media(max-width:700px){
+  #identityScreen .back-hotspot{left:34%!important;top:76%!important;width:15%!important;height:11%!important;}
+  #identityScreen .start-hotspot{left:50%!important;top:76%!important;width:16%!important;height:11%!important;}
+}
+</style>
+
+<style id="intro-no-scroll-final">
+html, body { overscroll-behavior: none; }
+body.intro-active { position: fixed !important; inset: 0 !important; width: 100% !important; height: 100vh !important; height: 100dvh !important; overflow: hidden !important; }
+body.intro-active #welcomeScreen, body.intro-active #identityScreen { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; height: 100dvh !important; overflow: hidden !important; overscroll-behavior: none !important; touch-action: pan-x pan-y; }
+body.intro-active #welcomeScreen *, body.intro-active #identityScreen * { overscroll-behavior: none; }
 </style>
 </head>
 <body class="intro-active">
